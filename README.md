@@ -1,5 +1,7 @@
 # Cuckoo Optimization and Neural Control for a Distillation Column
 
+> **Python setup:** Install the project dependencies with `python -m pip install -r requirements.txt`. Versions are unpinned; see the setup and limitations below for external software and configuration.
+
 ## Project objective
 
 This project investigates whether a population-based optimization method can help develop neural models and controllers for a distillation column. It combines three pieces: a dynamic column simulation, data-driven neural models of the column, and temperature-control experiments using a learned surrogate.
