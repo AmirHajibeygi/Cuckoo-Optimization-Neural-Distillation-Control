@@ -5,6 +5,28 @@
 
 ---
 
+<div align="center">
+
+<img src="figures/coa-search.gif" alt="Illustrative COA search adapted from the project presentation; not a recorded optimization run." width="680">
+
+<sub>Illustrative COA search adapted from the project presentation; not a recorded optimization run.</sub>
+
+</div>
+
+## Project at a glance
+
+| | |
+| --- | --- |
+| **Problem** | Can cuckoo-inspired population search help develop neural models and controllers for distillation? |
+| **Method** | Compare gradient-based and cuckoo-based model training and investigate surrogate-based temperature control. |
+| **Result and scope** | The supplied simulation cases show mixed tracking behavior, including a large offset in one top-temperature case. |
+
+**Contents:** [Project objective](#project-objective) · [The project at a glance](#the-project-at-a-glance) · [Process and data collection](#process-and-data-collection) · [Dynamic neural model](#dynamic-neural-model) · [Optimization approaches](#optimization-approaches) · [Temperature-control design](#temperature-control-design) · [Files](#files) · [Requirements and running](#requirements-and-running) · [Interpretation and limitations](#interpretation-and-limitations)
+
+**Related projects:** [LSTM distillation control](https://github.com/AmirHajibeygi/Methyl-Formate-Distillation-LSTM-Control) · [fuzzy valve-tray simulation](https://github.com/AmirHajibeygi/Fuzzy-Valve-Tray-Dynamic-Simulation)
+
+---
+
 > **Python setup:** Install the project dependencies with `python -m pip install -r requirements.txt`. Versions are unpinned; see the setup and limitations below for external software and configuration.
 
 ## Project objective
