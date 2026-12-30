@@ -8,9 +8,18 @@ This project investigates whether a population-based optimization method can hel
 
 The report compares gradient-based training, the cuckoo optimization algorithm (COA), a modified COA (MCOA), and a combined COA–gradient approach. The control examples then use an optimized neural-controller design for top or bottom temperature. All results are based on the supplied data and simulations, not a physical column experiment.
 
+## The project at a glance
+
+| Stage | What happens | Why it matters |
+| --- | --- | --- |
+| **Simulate and collect** | Excite a dynamic distillation column in Aspen Plus Dynamics through Simulink. | Build examples of how process outputs respond to operating changes. |
+| **Learn the dynamics** | Train neural models using recent process inputs. | Approximate column responses for prediction and controller development. |
+| **Optimize** | Compare gradient training with cuckoo-inspired population search and a combined approach. | Explore different ways to choose neural-network parameters. |
+| **Control temperature** | Tune and test neural controllers using a learned plant surrogate. | Examine top- and bottom-temperature tracking in simulated scenarios. |
+
 ## Process and data collection
 
-A distillation column separates components by contacting rising vapor and descending liquid. Its temperatures, pressure, composition, and liquid inventories respond dynamically to changes in the feed and operating inputs. In this project, the column is simulated in Aspen Plus Dynamics and linked to MATLAB/Simulink to apply input excitations and record outputs.
+The case study concerns separation of benzene from a mixture that includes toluene, water, carbon monoxide, and ethylene. A distillation column separates components by contacting rising vapor and descending liquid. Its temperatures, pressure, composition, and liquid inventories respond dynamically to changes in the feed and operating inputs. In this project, the column is simulated in Aspen Plus Dynamics and linked to MATLAB/Simulink to apply input excitations and record outputs.
 
 ![Aspen and Simulink data collection interface](figures/data-collection.png)
 
@@ -46,6 +55,26 @@ COA represents each candidate solution as a location, called a habitat. In the n
 
 The standalone `coa.py` and the neural-model script implement the algorithm; `mcoa.py` and `Modified_COA_Neural.py` provide the modified variant. The combined approach uses both population search and gradient optimization in the project study. Computational budgets, random seeds, and the dimensionality of the weight vector matter when comparing the methods; lower training loss alone is not sufficient to conclude that one method is universally better.
 
+### Watch the search unfold
+
+The following sequences are adapted from the presentation's click-through animations. They illustrate the ideas; they are not recordings of an optimization run or evidence of convergence to a global optimum.
+
+![Animated illustration of candidate habitats, egg laying and migration in cuckoo optimization](figures/coa-search.gif)
+
+*COA: habitats represent candidate solutions; eggs represent new candidates sampled in their neighborhood. The search evaluates candidates and moves the population toward promising regions.*
+
+For neural-network training, a habitat is a vector containing weights and biases. Its cost measures prediction error; a lower cost corresponds to a more desirable solution. The **egg-laying radius** determines the scale of local exploration, while migration helps direct the search toward promising habitats. These two mechanisms balance exploration of new solutions with refinement of existing ones.
+
+![Animated illustration of the presentation's modified cuckoo search](figures/mcoa-search.gif)
+
+*The presentation illustrates a modified search with ranked egg allocation and a shrinking search radius. Its numerical labels and movements are conceptual.*
+
+### How the modified implementation works
+
+The standalone `code/mcoa.py` implements its own variant: it randomly assigns egg counts, reduces the egg-laying radius over iterations, discards some eggs through a detection probability, and moves candidates toward randomly selected elite habitats with decreasing noise. It retains the best solutions when limiting population size. **This differs from the ranked egg allocation and specific update schedule depicted in the presentation animation.** The visual is useful for understanding adaptive exploration, but the code is the authoritative description of the implemented procedure.
+
+A smaller search radius can focus exploration later in a run, but it does not guarantee faster convergence or a better result. Meaningful comparisons require repeated runs under comparable evaluation budgets and a separate test set.
+
 ## Temperature-control design
 
 The supplied top and bottom control scripts first train a neural plant surrogate from the dataset. A neural controller is then evaluated in rollouts through that surrogate. It uses tracking information and a bounded action to adjust condenser and reboiler duties. The controller objective combines tracking performance with terms associated with accumulated error, control change, and effort.
@@ -76,7 +105,7 @@ The control plots are generated in the neural-model workflow. Performance on a l
 | `code/Top_Temperature_Control.py`, `code/Bottom_Temperature_Control.py` | Surrogate training, controller tuning, and temperature-control evaluations. |
 | `Data.xlsx` | Supplied process data. |
 | `Data Gathering/` | Aspen Dynamics file, Simulink model, and MATLAB interface. |
-| `figures/` | Selected figures extracted from the project report. |
+| `figures/` | Project figures and animated COA/MCOA illustrations adapted from the presentation. |
 | `presentation/` | Supplied project presentation. |
 
 ## Requirements and running
